@@ -1,0 +1,114 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Producto — Biba</title>
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="container row">
+      <div class="row brand">
+        <img src="assets/img/logo.svg" alt="Biba">
+        <span>Bolsas llenas de color</span>
+      </div>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html">Tienda</a>
+        <a href="#">Acerca de</a>
+        <a href="#">FAQ</a>
+        <a href="#">Contacto</a>
+        <button class="cart-btn js-cart-open" aria-haspopup="dialog" aria-controls="cart-drawer">
+          Carrito <span class="cart-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container product">
+    <figure class="gallery">
+      <img src="assets/img/tote-green.svg" alt="Tote Verde" style="width:100%; display:block">
+    </figure>
+
+    <aside class="panel">
+      <div style="display:flex; gap:12px; align-items:center">
+        <img src="assets/img/tote-green.svg" alt="" style="width:48px;height:48px;border-radius:8px;border:1px solid var(--border)">
+        <div>
+          <h2 style="margin:0">Tote Verde</h2>
+          <div class="muted">Color: Verde</div>
+        </div>
+      </div>
+
+      <div class="price" style="font-size:22px">€ 15,00</div>
+
+      <div class="qty">
+        <span>Cantidad:</span>
+        <button aria-label="Menos" onclick="const el=$('#qty'); el.value=Math.max(1,parseInt(el.value||'1')-1)">-</button>
+        <input id="qty" type="number" min="1" value="1" style="width:64px;padding:8px 10px;border:1px solid var(--border);border-radius:8px"/>
+        <button aria-label="Más" onclick="const el=$('#qty'); el.value=parseInt(el.value||'1')+1">+</button>
+      </div>
+
+      <div class="input">
+        <label for="promo">Ingresar código de promoción</label>
+        <input id="promo" placeholder="P. ej., OFERTA50"/>
+      </div>
+
+      <table class="table">
+        <tr><td>Total estimado</td><td style="text-align:right" id="calc-total">€ 15,00</td></tr>
+      </table>
+
+      <button class="btn" id="buy">Página de pago</button>
+      <button class="btn secondary js-cart-open">Ver carrito</button>
+    </aside>
+  </main>
+
+  <!-- Drawer Cart -->
+  <aside id="cart-drawer" class="drawer" role="dialog" aria-label="Carrito">
+    <header>
+      <strong>Carrito</strong>
+      <button class="btn secondary js-cart-close">Cerrar</button>
+    </header>
+    <main>
+      <div id="empty-cart" class="empty">Tu carrito está vacío.</div>
+      <div id="cart-list"></div>
+    </main>
+    <footer>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <strong>Total estimado</strong>
+        <strong id="cart-total">€ 0,00</strong>
+      </div>
+      <button class="btn">Página de pago</button>
+      <button class="btn secondary js-cart-close">Ver carrito</button>
+    </footer>
+  </aside>
+
+  <footer class="footer">
+    <div class="container">© Biba — ejemplo de plantilla estática.</div>
+  </footer>
+
+  <script>
+    const $ = (sel, ctx=document)=>ctx.querySelector(sel);
+    const format = v => "€ " + v.toFixed(2);
+    const price = 15;
+    const qtyEl = $('#qty');
+    const totalEl = $('#calc-total');
+    function recalc(){
+      const q = Math.max(1, parseInt(qtyEl.value||'1'));
+      totalEl.textContent = format(q * price);
+    }
+    qtyEl.addEventListener('input', recalc);
+    recalc();
+
+    document.getElementById('buy').addEventListener('click', () => {
+      const q = Math.max(1, parseInt(qtyEl.value||'1'));
+      const data = {"id":"tote-green","title":"Tote Verde","price":15,"image":"assets/img/tote-green.svg","qty":q};
+      // Defer to cart logic in app.js if available
+      if(window.Cart){ Cart.add(data); }
+      else { alert('Se agregó al carrito (plantilla).'); }
+      document.querySelector('.js-cart-open').click();
+    });
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

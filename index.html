@@ -1,0 +1,113 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Biba — Bolsas llenas de color</title>
+  <link rel="preload" as="image" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="container row">
+      <div class="row brand">
+        <img src="assets/img/logo.svg" alt="Biba">
+        <span>Bolsas llenas de color</span>
+      </div>
+      <nav class="nav" aria-label="Principal">
+        <a href="#">Tienda</a>
+        <a href="#">Acerca de</a>
+        <a href="#">FAQ</a>
+        <a href="#">Contacto</a>
+        <button class="cart-btn js-cart-open" aria-haspopup="dialog" aria-controls="cart-drawer">
+          Carrito <span class="cart-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Biba</h1>
+      <div class="subtitle">Bolsas llenas de color</div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 0 6px">
+      <div class="btn secondary" aria-disabled="true">Más vendido</div>
+    </div>
+
+    <section class="grid" aria-label="Listado de productos">
+      <article class="card">
+        <a href="product.html">
+          <img src="assets/img/tote-orange.svg" alt="Tote Naranja"/>
+        </a>
+        <div class="p">
+          <h3 style="margin:0 0 6px">Tote Naranja</h3>
+          <div class="price">€ 15,00</div>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="btn" data-add='{"id":"tote-orange","title":"Tote Naranja","price":15,"image":"assets/img/tote-orange.svg"}'>Añadir al carrito</button>
+            <a class="btn secondary" href="product.html">Ver</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a href="product.html">
+          <img src="assets/img/tote-green.svg" alt="Tote Verde"/>
+        </a>
+        <div class="p">
+          <h3 style="margin:0 0 6px">Tote Verde</h3>
+          <div class="price">€ 15,00</div>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="btn" data-add='{"id":"tote-green","title":"Tote Verde","price":15,"image":"assets/img/tote-green.svg"}'>Añadir al carrito</button>
+            <a class="btn secondary" href="product.html">Ver</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a href="product.html">
+          <img src="assets/img/tote-green.svg" alt="Tote Edición Especial"/>
+        </a>
+        <div class="p">
+          <h3 style="margin:0 0 6px">Edición Especial</h3>
+          <div class="price">€ 18,00</div>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="btn" data-add='{"id":"tote-special","title":"Tote Especial","price":18,"image":"assets/img/tote-green.svg"}'>Añadir al carrito</button>
+            <a class="btn secondary" href="product.html">Ver</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Drawer Cart -->
+  <aside id="cart-drawer" class="drawer" role="dialog" aria-label="Carrito">
+    <header>
+      <strong>Carrito</strong>
+      <button class="btn secondary js-cart-close">Cerrar</button>
+    </header>
+    <main>
+      <div id="empty-cart" class="empty">Tu carrito está vacío.</div>
+      <div id="cart-list"></div>
+    </main>
+    <footer>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <strong>Total estimado</strong>
+        <strong id="cart-total">€ 0,00</strong>
+      </div>
+      <button class="btn">Página de pago</button>
+      <button class="btn secondary js-cart-close">Ver carrito</button>
+    </footer>
+  </aside>
+
+  <footer class="footer">
+    <div class="container">© Biba — ejemplo de plantilla estática.</div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
